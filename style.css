@@ -51,7 +51,7 @@ span  {
     object-fit: cover;
 
 }
-.frigo1 img :hover , .frigo2 img :hover , .frigo3 img :hover {
+.frigo1 img:hover , .frigo2 img:hover , .frigo3 img:hover {
     Transform: scale(1.1);
 }
 .button{
@@ -111,4 +111,57 @@ a {
     padding: 0 10px;
     gap:10px;
     color: #00ff62;
+}
+
+/* pages inscription, connexion et compte
+   c'est juste la base pour que ce soit lisible, la mise en page reste à faire */
+.formulaire, .fiche {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+.formulaire form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.formulaire input {
+    padding: 10px;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+.formulaire button {
+    background-color: #b200c2;
+    color: #ffffff;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    height: 40px;
+}
+.formulaire a, .fiche a {
+    color: #b200c2;
+    text-decoration: underline;
+}
+.erreur {
+    color: #b00020;
+}
+.succes {
+    color: #0b7a3e;
+}
+
+/* fiches des frigos 1 et 2 */
+.fiche img {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+}
+.fiche ul {
+    padding-left: 20px;
+}
+.prix {
+    font-size: 1.5rem;
+    font-weight: bold;
 }

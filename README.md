@@ -52,6 +52,26 @@ Utilisateur → Application Web (HTML/CSS/JS) → Back-end PHP → Base de donn�
 - Base de données : MySQL / MariaDB
 - Hébergement : prestataire tiers (HTTPS, pare-feu, sauvegardes, accès admin sécurisé)
 
+## 🚀 Lancer le projet en local
+
+1. Installer XAMPP et démarrer **Apache** et **MySQL**.
+2. Mettre le dossier `freeznut` dans `C:\xampp\htdocs`.
+3. Dans phpMyAdmin, créer une base `freezenut`, puis importer `database/freezenut.sql`.
+4. Ouvrir `http://localhost/freeznut/inscription/inscription.php`.
+
+GitHub Pages affiche seulement la vitrine : les pages PHP ne marchent pas dessus.
+
+## 📁 Organisation du code
+
+| Dossier | Rôle |
+|---|---|
+| `config/bdd.php` | Connexion à la base de données |
+| `back/session.php` | Session et protection de l'affichage |
+| `back/validation.php` | Vérification des formulaires |
+| `back/utilisateur.php` | Requêtes SQL sur les utilisateurs |
+| `inscription/`, `connexion/`, `compte/` | Pages du compte utilisateur |
+| `produit/` | Fiches des frigos |
+
 ## 📎 Contexte
 
 Projet réalisé pour l'épreuve E5 du BTS SIO.
