@@ -41,6 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="fr">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion - Freeznut</title>
     <link rel="stylesheet" href="../style.css" type="text/css">
 </head>
@@ -68,6 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </form>
 
         <a href="../inscription/inscription.php">Créer un compte</a>
+        <a href="../index.html">Retour à l'accueil</a>
     </div>
 </body>
 </html>

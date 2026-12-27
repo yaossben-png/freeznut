@@ -69,6 +69,7 @@ GitHub Pages affiche seulement la vitrine : les pages PHP ne marchent pas dessus
 | `back/session.php` | Session et protection de l'affichage |
 | `back/validation.php` | Vérification des formulaires |
 | `back/utilisateur.php` | Requêtes SQL sur les utilisateurs |
+| `back/etat.php` | Dit à l'accueil si on est connecté |
 | `inscription/`, `connexion/`, `compte/` | Pages du compte utilisateur |
 | `produit/` | Fiches des frigos |
 

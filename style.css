@@ -33,29 +33,44 @@ span  {
     color: #06ff82;
     margin-bottom: 1rem;
 }
-.frigo1 , .frigo2 , .frigo3 {
-    margin: 10px;
+/* les trois frigos côte à côte, et l'un sous l'autre sur téléphone */
+.contenu {
     display: flex;
-    flex-direction: row;
-    align-items: center;
     flex-wrap: wrap;
-    width:fit-content;
-    height: fit-content;
-    padding: 2px;
+    justify-content: center;
+    gap: 24px;
+    padding: 0 16px 32px;
+}
+.contenu .ensavoir {
+    width: 100%;
+}
+.frigo1 , .frigo2 , .frigo3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 10px;
-    
+    width: 240px;
+    padding: 20px;
+    border: 1px solid #e3d3e6;
+    border-radius: 15px;
 }
-.frigo1 img , .frigo2 img , .frigo3 img {
-    width: 100px;
-    height: 150px;
-    object-fit: cover;
-
+.frigo1 a , .frigo2 a , .frigo3 a {
+    text-align: center;
 }
-.frigo1 img:hover , .frigo2 img:hover , .frigo3 img:hover {
-    Transform: scale(1.1);
+.frigo1 a p , .frigo2 a p , .frigo3 a p {
+    font-size: 1.2rem;
+    margin: 12px 0 0;
+}
+.frigo1 a img , .frigo2 a img , .frigo3 a img {
+    width: 200px;
+    height: 220px;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+.frigo1 a img:hover , .frigo2 a img:hover , .frigo3 a img:hover {
+    transform: scale(1.1);
 }
 .button{
-    margin-top: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,9 +79,12 @@ span  {
     border-radius: 15px;
     cursor: pointer;
     height: 40px;
-    padding: 0 10px;
+    padding: 0 14px;
     gap:10px;
-
+}
+.button span {
+    margin: 0;
+    color: #ffffff;
 }
 .button img {
     width: 20px;
@@ -80,6 +98,8 @@ span  {
     gap: 10px;
 }
 .suite{
+    max-width: 600px;
+    text-align: center;
     display: none;
     flex-direction: column;
     align-items: center;
@@ -110,49 +130,106 @@ a {
     height: 40px;
     padding: 0 10px;
     gap:10px;
-    color: #00ff62;
+    color: #ffffff;
 }
 
-/* pages inscription, connexion et compte
-   c'est juste la base pour que ce soit lisible, la mise en page reste à faire */
+/* menu de l'accueil : caché tant que index.js n'a pas lu la session */
+.menu {
+    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 1.5rem;
+}
+.menu.visible {
+    display: flex;
+}
+.menu a {
+    color: #b200c2;
+    text-decoration: underline;
+}
+.menu span {
+    margin: 0;
+    color: #000000;
+    font-weight: bold;
+}
+
+/* pages inscription, connexion, compte et fiches des frigos : une carte au centre */
 .formulaire, .fiche {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    max-width: 400px;
-    margin: 20px auto;
-    padding: 0 16px;
+    gap: 14px;
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 28px;
+    border: 1px solid #e3d3e6;
+    border-radius: 15px;
+    box-shadow: 0 4px 16px rgba(178, 0, 194, 0.12);
 }
 .formulaire form {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
+}
+.formulaire label {
+    font-weight: bold;
 }
 .formulaire input {
-    padding: 10px;
+    padding: 12px;
+    font-family: inherit;
     font-size: 1rem;
-    margin-bottom: 8px;
+    border: 1px solid #8a7a8d;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+.formulaire input:focus {
+    border-color: #b200c2;
+    outline: 2px solid #b200c2;
 }
 .formulaire button {
     background-color: #b200c2;
     color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
     border: none;
     border-radius: 15px;
     cursor: pointer;
-    height: 40px;
+    height: 46px;
+}
+.formulaire button:hover {
+    background-color: #8d009a;
 }
 .formulaire a, .fiche a {
     color: #b200c2;
     text-decoration: underline;
 }
+.erreur, .succes {
+    padding: 10px 12px;
+    border-radius: 10px;
+}
 .erreur {
-    color: #b00020;
+    color: #8c0019;
+    background-color: #fde7ea;
 }
 .succes {
-    color: #0b7a3e;
+    color: #075c2e;
+    background-color: #e0f7ea;
+}
+.infos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+.infos strong {
+    display: block;
 }
 
-/* fiches des frigos 1 et 2 */
+/* fiches des frigos */
 .fiche img {
     width: 100%;
     height: 350px;

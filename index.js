@@ -16,3 +16,30 @@ if (bouton && suite) {
         }
     });
 }
+
+// ---- session visible sur l'accueil ----
+// on demande à back/etat.php si quelqu'un est connecté, et on affiche le bon menu
+const menuVisiteur = document.getElementById("menu-visiteur");
+const menuConnecte = document.getElementById("menu-connecte");
+
+async function afficherMenu() {
+    try {
+        const reponse = await fetch("back/etat.php");
+        const session = await reponse.json();
+
+        if (session.connecte) {
+            // textContent et pas innerHTML : le prénom est affiché comme du texte
+            document.getElementById("bonjour").textContent = "Bonjour " + session.prenom;
+            menuConnecte.classList.add("visible");
+        } else {
+            menuVisiteur.classList.add("visible");
+        }
+    } catch (erreur) {
+        // sur GitHub Pages il n'y a pas de PHP : on laisse le menu caché,
+        // sinon les liens mèneraient vers des pages qui ne marchent pas
+    }
+}
+
+if (menuVisiteur && menuConnecte) {
+    afficherMenu();
+}

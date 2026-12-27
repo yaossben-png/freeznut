@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freeznut</title>
 <meta name="description" content="Freeznut, le réfrigérateur connecté qui suit tes aliments">
 <link rel="stylesheet" href="style.css" type="text/css">
@@ -9,27 +10,37 @@
 <body>
     <div class="principal">
         <h1>Freeznut</h1>
+        <!-- menu caché au départ, index.js l'affiche selon la session -->
+        <div class="menu" id="menu-visiteur">
+            <a href="connexion/connexion.php">Se connecter</a>
+            <a href="inscription/inscription.php">Créer un compte</a>
+        </div>
+        <div class="menu" id="menu-connecte">
+            <span id="bonjour"></span>
+            <a href="compte/compte.php">Mon compte</a>
+            <a href="connexion/deconnexion.php">Se déconnecter</a>
+        </div>
         <div class="contenu">
             <div class="ensavoir">
-                <h2>Qui nous sommes?</h2>
-                <span>Nous sommes une entreprise spécialisée dans la vente de réfrigérateurs ...<button id="btvoir"> en savoir plus</button></span>
+                <h2>Qui sommes-nous ?</h2>
+                <span>Nous sommes une entreprise spécialisée dans la vente de réfrigérateurs connectés. <button id="btvoir"> en savoir plus</button></span>
                 <div class="suite">
-                    <span>user story a mettre</span>
+                    <span>Freeznut est né d'un problème simple : on oublie ce qu'il y a dans son frigo, et on finit par le jeter. Nos réfrigérateurs sont pensés pour suivre les aliments et prévenir avant la date de péremption.</span>
                 </div>
             </div>
             <div class="frigo1">
                 <a href="produit/refri1/index1.html" target="_self">
                 <img src="img/frigo-americain.jpg" alt="Réfrigérateur américain noir">
-                 <p> refrigérateur americain</p>
+                 <p>réfrigérateur américain</p>
                  </a>
-                     <button class="button" id="ajout-panier"><span> 6000$</span><img src="img/chariot.png" alt="Ajouter au panier"> </button>
+                     <button class="button" type="button"><span> 6000$</span><img src="img/chariot.png" alt="Ajouter au panier"> </button>
             </div>
             <div class="frigo2">
                 <a href="produit/refri2/index2.html" target="_self">
                 <img src="img/frigo.webp" alt="Réfrigérateur gris">
                 <p>réfrigérateur</p> 
             </a>
-                <button class="button" id="ajout-panier"> <span> 4000$</span><img src="img/chariot.png" alt="Ajouter au panier"> </button>
+                <button class="button" type="button"> <span> 4000$</span><img src="img/chariot.png" alt="Ajouter au panier"> </button>
             
             </div>
             <div class="frigo3">
@@ -37,7 +48,7 @@
                 <img src="img/minifrigo.jpg" alt="Mini réfrigérateur">
                 <p>mini réfrigérateur</p>
                 </a>
-                <button class="button" id="ajout-panier"> <span> 1000$</span> <img src="img/chariot.png" alt="Ajouter au panier"> </button>
+                <button class="button" type="button"> <span> 1000$</span> <img src="img/chariot.png" alt="Ajouter au panier"> </button>
             
             </div>
         </div>

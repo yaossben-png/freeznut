@@ -13,6 +13,7 @@ $utilisateur = $_SESSION["utilisateur"];
 <html lang="fr">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mon compte - Freeznut</title>
     <link rel="stylesheet" href="../style.css" type="text/css">
 </head>
@@ -20,8 +21,11 @@ $utilisateur = $_SESSION["utilisateur"];
     <h1>Freeznut</h1>
     <div class="formulaire">
         <h2>Bonjour <?= afficher($utilisateur["prenom"]) ?></h2>
-        <div>Nom : <?= afficher($utilisateur["nom"]) ?></div>
-        <div>E-mail : <?= afficher($utilisateur["email"]) ?></div>
+        <div class="infos">
+            <div><strong>Prénom</strong> <?= afficher($utilisateur["prenom"]) ?></div>
+            <div><strong>Nom</strong> <?= afficher($utilisateur["nom"]) ?></div>
+            <div><strong>E-mail</strong> <?= afficher($utilisateur["email"]) ?></div>
+        </div>
 
         <a href="../index.html">Retour à l'accueil</a>
         <a href="../connexion/deconnexion.php">Se déconnecter</a>
